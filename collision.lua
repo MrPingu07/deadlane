@@ -32,4 +32,52 @@ function collision.getKnockbackDirection(player, enemy)
     return directionX, directionY
 end
 
+function collision.getProjectileImpactPoint(projectile, target)
+    local startX = projectile.previousX
+    local startY = projectile.previousY
+
+    local endX = projectile.x
+    local endY = projectile.y
+
+    local impactX = endX
+    local impactY = endY
+
+    if projectile.dx > 0 then
+        local distance = target.x - startX
+        local movement = endX - startX
+
+        if movement ~= 0 then
+            local t = distance / movement
+
+            impactX =
+                startX +
+                (endX - startX) * t
+
+            impactY =
+                startY +
+                (endY - startY) * t
+        end
+
+    elseif projectile.dx < 0 then
+        local distance =
+            target.x + target.width - startX
+
+        local movement = endX - startX
+
+        if movement ~= 0 then
+            local t = distance / movement
+
+            impactX =
+                startX +
+                (endX - startX) * t
+
+            impactY =
+                startY +
+                (endY - startY) * t
+        end
+    end
+
+    return impactX, impactY
+end
+
 return collision

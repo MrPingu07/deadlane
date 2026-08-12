@@ -37,13 +37,17 @@ function projectile.spawn(
     lifetime,
     damage,
     width,
-    height
+    height,
+    type
 )
 
     for _, currentProjectile in ipairs(projectile.projectiles) do
         if not currentProjectile.active then
             currentProjectile.x = x
             currentProjectile.y = y
+
+            currentProjectile.previousX = x
+            currentProjectile.previousY = y
 
             currentProjectile.dx = directionX
             currentProjectile.dy = directionY
@@ -52,11 +56,14 @@ function projectile.spawn(
             currentProjectile.lifetime = lifetime or 0
             currentProjectile.offscreenTime = 0
             currentProjectile.damage = damage or 0
+
             currentProjectile.width =
-            width or projectile.width
+                width or projectile.width
 
             currentProjectile.height =
-            height or projectile.height
+                height or projectile.height
+
+            currentProjectile.type = type
 
             currentProjectile.active = true
 
@@ -86,6 +93,9 @@ function projectile.update(dt)
                 + currentProjectile.dy
                 * currentProjectile.speed
                 * dt
+
+            currentProjectile.previousX = currentProjectile.x
+            currentProjectile.previousY = currentProjectile.y
 
             -- Lifetime
             if currentProjectile.lifetime > 0 then

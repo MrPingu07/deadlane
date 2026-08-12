@@ -8,11 +8,13 @@ local enemy = require("enemy")
 local collision = require("collision")
 local projectile = require("projectile")
 local inventory = require("inventory")
+local explosion = require("explosion")
 
 function game.load()
     roadLines.load()
     projectile.load()
     inventory.load()
+    explosion.load()
 end
 
 function game.keypressed(key)
@@ -28,6 +30,7 @@ function game.update(dt)
     roadLines.update(dt)
     enemy.update(dt)
     projectile.update(dt)
+    explosion.update(dt)
 
     -- Current weapon
     local attackDown = love.keyboard.isDown("space")
@@ -49,24 +52,33 @@ function game.update(dt)
 
         attackWasDown = attackDown
 
-    -- Projectile vs enemy collisions
-    for _, currentProjectile in ipairs(projectile.projectiles) do
-        if currentProjectile.active then
+-- Projectile vs enemy collisions
+for _, currentProjectile in ipairs(projectile.projectiles) do
+    if currentProjectile.active then
 
-            for i = #enemy.enemies, 1, -1 do
-                local currentEnemy = enemy.enemies[i]
+        for i = #enemy.enemies, 1, -1 do
+            local currentEnemy = enemy.enemies[i]
 
-                if collision.check(
-                    currentProjectile,
-                    currentEnemy
-                ) then
+            if collision.check(
+                currentProjectile,
+                currentEnemy
+            ) then
+
+            if currentProjectile.type == "rocket" then
+
+                local impactX, impactY =
+                    collision.getProjectileImpactPoint(
+                        currentProjectile,
+                        currentEnemy
+                    )
+
+                explosion.spawn( impactX, impactY, -currentEnemy.speed )
+                else
 
                     enemy.takeDamage(
                         currentEnemy,
                         currentProjectile.damage
                     )
-
-                    currentProjectile.active = false
 
                     if currentEnemy.health <= 0 then
                         table.remove(
@@ -75,11 +87,16 @@ function game.update(dt)
                         )
                     end
 
-                    break
                 end
+
+                currentProjectile.active = false
+
+                break
             end
         end
     end
+end
+
 
     -- Player vs enemy collisions
     for i = #enemy.enemies, 1, -1 do
@@ -113,6 +130,7 @@ function game.draw()
     roadLines.draw()
     enemy.draw()
     player.draw()
+    explosion.draw()
 
     local currentWeapon = inventory.getCurrentWeapon()
 
