@@ -15,6 +15,7 @@ function game.load()
     projectile.load()
     inventory.load()
     explosion.load()
+    sky.load()
 end
 
 function game.keypressed(key)
@@ -125,21 +126,20 @@ end
 end
 
 function game.draw()
-    sky.draw()
-    road.draw()
-    roadLines.draw()
-    enemy.draw()
-    player.draw()
-    explosion.draw()
+road.draw()
+roadLines.draw()
+enemy.draw()
+player.draw()
+explosion.draw()
 
-    local currentWeapon = inventory.getCurrentWeapon()
+local currentWeapon = inventory.getCurrentWeapon()
 
-    currentWeapon.draw(player)
+currentWeapon.draw(player)
 
-    projectile.draw()
+projectile.draw()
 
-    love.graphics.setColor(1, 1, 1)
-    love.graphics.print("WASD: move", 20, 20)
+love.graphics.setColor(1, 1, 1)
+love.graphics.print("WASD: move", 20, 20)
 end
 
 return game

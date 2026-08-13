@@ -1,3 +1,5 @@
+local parameters = require("parameters")
+
 local enemy = {
     width = 50,
     height = 25,
@@ -24,7 +26,7 @@ local function isValidSpawnY(y)
 end
 
 local function getSpawnY()
-    local screenHeight = love.graphics.getHeight()
+    local screenHeight = parameters.height
     local margin = screenHeight * 0.1
 
     local minY = margin
@@ -69,7 +71,7 @@ local function getSpawnY()
 end
 
 function enemy.spawn()
-    local screenWidth = love.graphics.getWidth()
+    local screenWidth = parameters.width
 
     local spawnY = getSpawnY()
 

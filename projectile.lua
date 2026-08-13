@@ -1,3 +1,5 @@
+local parameters = require("parameters")
+
 local projectile = {
     poolSize = 100,
 
@@ -75,8 +77,8 @@ function projectile.spawn(
 end
 
 function projectile.update(dt)
-    local screenWidth = love.graphics.getWidth()
-    local screenHeight = love.graphics.getHeight()
+    local screenWidth = parameters.width
+    local screenHeight = parameters.height
 
     for _, currentProjectile in ipairs(projectile.projectiles) do
         if currentProjectile.active then

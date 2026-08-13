@@ -1,4 +1,3 @@
-local roadLines = require("roadlines")
 local enemy = require("enemy")
 
 local explosion = {}
@@ -9,7 +8,7 @@ explosion.maxExplosions = 50
 explosion.duration = 0.5
 explosion.maxRadius = 60
 
-explosion.damage = 10
+explosion.damage = 25
 explosion.damageInterval = 0.05
 
 function explosion.load()

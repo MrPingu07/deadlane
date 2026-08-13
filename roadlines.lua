@@ -1,3 +1,5 @@
+local parameters = require("parameters")
+
 local roadLines = {
     speed = 300,
     width = 60,
@@ -7,12 +9,14 @@ local roadLines = {
 }
 
 function roadLines.load()
-    local screenWidth = love.graphics.getWidth()
+    local screenWidth = parameters.width
 
-    for x = 0, screenWidth + roadLines.spacing, roadLines.width + roadLines.spacing do
+    for x = -roadLines.width,
+    screenWidth + roadLines.width + roadLines.spacing,
+    roadLines.width + roadLines.spacing do
         table.insert(roadLines.lines, {
             x = x,
-            y = love.graphics.getHeight() * 0.5
+            y = parameters.height * 0.5
         })
     end
 end
@@ -22,7 +26,9 @@ function roadLines.update(dt)
         line.x = line.x - roadLines.speed * dt
 
         if line.x + roadLines.width < 0 then
-            line.x = love.graphics.getWidth() + roadLines.spacing
+            line.x =
+                parameters.width +
+                roadLines.spacing
         end
     end
 end

@@ -1,3 +1,4 @@
+local parameters = require("parameters")
 local enemy = require("enemy")
 
 local laser = {
@@ -50,7 +51,7 @@ function laser.update(dt, player, enemies, firing)
         laser.endY = beamY
         laser.hitEnemy = closestEnemy
     else
-        laser.endX = love.graphics.getWidth()
+        laser.endX = parameters.width
         laser.endY = beamY
     end
 

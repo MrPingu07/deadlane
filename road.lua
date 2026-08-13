@@ -1,18 +1,24 @@
+local parameters = require("parameters")
+
 local road = {}
 
 function road.draw()
-    local screenWidth = love.graphics.getWidth()
-    local screenHeight = love.graphics.getHeight()
+    local screenWidth = parameters.width
 
-    local margin = screenHeight * 0.1
-    local roadHeight = screenHeight * 0.8
+    local roadHeight =
+        parameters.height
+        - parameters.stripHeight * 2
 
-    love.graphics.setColor(0.15, 0.15, 0.15)
+    love.graphics.setColor(
+        0.15,
+        0.15,
+        0.15
+    )
 
     love.graphics.rectangle(
         "fill",
         0,
-        margin,
+        parameters.stripHeight,
         screenWidth,
         roadHeight
     )

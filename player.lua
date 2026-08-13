@@ -1,3 +1,5 @@
+local parameters = require("parameters")
+
 local player = {
     x = 100,
     y = 300,
@@ -58,18 +60,22 @@ end
     -- X boundaries
     if player.x < 0 then
         player.x = 0
-    elseif player.x > love.graphics.getWidth() - player.width then
-        player.x = love.graphics.getWidth() - player.width
+    elseif player.x > parameters.width - player.width then
+        player.x = parameters.width - player.width
     end
 
     -- Y boundaries
-    local screenHeight = love.graphics.getHeight()
-    local margin = screenHeight * 0.1
+    local margin = parameters.height * 0.1
 
     if player.y < margin then
         player.y = margin
-    elseif player.y > screenHeight - margin - player.height then
-        player.y = screenHeight - margin - player.height
+    elseif player.y >
+        parameters.height - margin - player.height then
+
+        player.y =
+            parameters.height -
+            margin -
+            player.height
     end
 end
 
